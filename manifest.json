@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-13",
+  "targetHardware": {
+    "gpu": "NVIDIA GeForce RTX 4070 Ti (12 GiB, Ada sm_89)",
+    "ramGiB": 64,
+    "os": "windows-x86_64",
+    "note": "Basalt 仅支持 Blackwell 50 系 (sm_120)；本清单采用 Strata 便携版 + Qwen4-35B-A3B，适配 4070 Ti 12 GiB 显存与 64 GiB 内存。"
+  },
+  "defaults": {
+    "engine": "strata",
+    "cudaVariant": "cuda13",
+    "pack": "compact",
+    "ple": "q4",
+    "includeMtp": true,
+    "includeVision": false,
+    "mirrorMode": "cn",
+    "port": 8080,
+    "context": "32k",
+    "vramReserveMb": 3584
+  },
+  "mirrors": {
+    "github": [
+      {
+        "id": "gh-proxy",
+        "label": "国内加速 gh-proxy.com",
+        "region": "cn",
+        "prefix": "https://gh-proxy.com/"
+      },
+      {
+        "id": "ghproxy-org",
+        "label": "国内加速 gh-proxy.org",
+        "region": "cn",
+        "prefix": "https://gh-proxy.org/"
+      },
+      {
+        "id": "github-direct",
+        "label": "GitHub 直连",
+        "region": "direct",
+        "prefix": ""
+      }
+    ],
+    "huggingface": [
+      {
+        "id": "modelscope",
+        "label": "国内高速镜像 ModelScope 魔搭社区（阿里云 CDN）",
+        "region": "cn",
+        "kind": "modelscope",
+        "baseUrl": "https://www.modelscope.cn",
+        "revision": "master"
+      },
+      {
+        "id": "hf-mirror",
+        "label": "国内镜像 hf-mirror.com",
+        "region": "cn",
+        "kind": "huggingface",
+        "baseUrl": "https://hf-mirror.com"
+      },
+      {
+        "id": "hf-direct",
+        "label": "Hugging Face 直连",
+        "region": "direct",
+        "kind": "huggingface",
+        "baseUrl": "https://huggingface.co"
+      }
+    ]
+  },
+  "engines": {
+    "strata": {
+      "releaseTag": "v0.2.30",
+      "componentVersion": "0.1.79",
+      "platform": "windows-x86_64",
+      "repo": "Niko1221/Strata",
+      "probeFile": "SHA256SUMS.txt",
+      "control": {
+        "filename": "strata-control-0.1.79-windows-x86_64.zip",
+        "url": "https://github.com/Niko1221/Strata/releases/download/v0.2.30/strata-control-0.1.79-windows-x86_64.zip",
+        "size": 63715634,
+        "sha256": "4030f65db047f78a5eb07c308122b5744243692dd8a9a1df17ef3735d90ea4a5",
+        "format": "zip",
+        "extractSubdir": "control"
+      },
+      "shapeEngine": {
+        "shape": "q4_lite",
+        "componentId": "strata-q4-lite",
+        "variants": {
+          "cuda13": {
+            "filename": "strata-q4-lite-0.1.79-windows-x86_64-cuda-cuda13.tar.gz",
+            "url": "https://github.com/Niko1221/Strata/releases/download/v0.2.30/strata-q4-lite-0.1.79-windows-x86_64-cuda-cuda13.tar.gz",
+            "size": 756392366,
+            "sha256": "b0c3e95ac45bc3dd25aa7139e426fb53cc9fbbe9b3ca7d05f73c95d927d90425",
+            "format": "tar.gz",
+            "minCuda": 13.0,
+            "archs": ["sm_75", "sm_86", "sm_89", "sm_120", "compute_120"],
+            "folderName": "0.1.79-windows-x86_64-cuda-cuda13"
+          },
+          "cuda12": {
+            "filename": "strata-q4-lite-0.1.79-windows-x86_64-cuda-cuda12.tar.gz",
+            "url": "https://github.com/Niko1221/Strata/releases/download/v0.2.30/strata-q4-lite-0.1.79-windows-x86_64-cuda-cuda12.tar.gz",
+            "size": 1292520881,
+            "sha256": "54c7c99d548f90021e8a748838bc98f1cebdd483348ece4e32679f1a0b9915d5",
+            "format": "tar.gz",
+            "minCuda": 12.0,
+            "archs": ["sm_60", "sm_61", "sm_70", "sm_75", "sm_80", "sm_86", "sm_89", "sm_120", "compute_89"],
+            "folderName": "0.1.79-windows-x86_64-cuda-cuda12"
+          }
+        }
+      }
+    }
+  },
+  "models": {
+    "qwen4-35b-a3b": {
+      "hfRepo": "strata-engine/Qwen4-35B-A3B-Strata",
+      "revision": "main",
+      "localDir": "models/qwen4-35b-a3b",
+      "probePath": "SHA256SUMS.txt",
+      "packs": {
+        "compact": {
+          "label": "Compact（推荐 12 GiB 显卡速度优先，next-token 一致率 89.3%）",
+          "path": "Qwen4-35B-A3B-Compact.strata",
+          "size": 11489329152,
+          "sha256": "57bd0ebba1813cbbc0677803fe63ea35a09bb6131273da765a8a2dde979a4829"
+        },
+        "balanced": {
+          "label": "Balanced（高精度，next-token 一致率 96.8%，借 64 GiB 内存卸载部分专家）",
+          "path": "Qwen4-35B-A3B-Balanced.strata",
+          "size": 22636199936,
+          "sha256": "8f2ee55fe78b42653909e2d21caa8a120e7e9cf055b4af30506b2beca1340be7"
+        }
+      },
+      "pleTables": {
+        "q4": {
+          "label": "PLE-Q4 查找表（必备，0 显存占用，仅驻留内存/SSD）",
+          "path": "Qwen4-35B-A3B-PLE-Q4.gguf",
+          "size": 11520226288,
+          "sha256": "2d98fe1c307fa80497dfc5e10ac47afddee0154a210f420431fe51831cda2c60"
+        },
+        "q8": {
+          "label": "PLE-Q8_0 高精度查找表（0 显存占用，适合 64 GiB 大内存）",
+          "path": "Qwen4-35B-A3B-PLE-Q8_0.gguf",
+          "size": 21760423792,
+          "sha256": "d40e5a44c5859d1a9c215c219feb1108d212898f8f3b74565703e3147d7bbf56"
+        }
+      },
+      "addons": {
+        "mtp": {
+          "label": "MTP 多 Token 预测草稿头（强推，显著提升 decode 速度）",
+          "path": "Qwen4-35B-A3B-MTP.strata",
+          "size": 375226368,
+          "sha256": "a88c15d27b271bb379ff03755c49bea761d5c17ec55ddb0b3ef36e1a3eebcbc2"
+        },
+        "vision": {
+          "label": "Vision 视觉理解模块（可选，12 GiB 卡默认在 CPU 侧运行）",
+          "path": "Qwen4-35B-A3B-Vision.strata",
+          "size": 893190144,
+          "sha256": "950cf1924f70cc7022d77a8608e2530441c877c4668095571392ded39f2005b0"
+        }
+      },
+      "tokenizer": [
+        {
+          "path": "tokenizer/tokenizer.json",
+          "size": 13305274,
+          "sha256": "acfb8b5f1aefe5b6705cb33f4bd82e0525efcd6c26658f26a15397696983262e"
+        },
+        {
+          "path": "tokenizer/tiktoken.model",
+          "size": 4827458,
+          "sha256": "0962a705e31bbe4a227efd28017240ad97378a5aeb16ea0fa0b818048dda7315"
+        },
+        {
+          "path": "tokenizer/tokenizer_config.json",
+          "size": 8645,
+          "sha256": "316eca8075beddb07a7b31357de252d0a208b9e550d44ec723459e46c8dafda9"
+        },
+        {
+          "path": "tokenizer/chat_template.jinja",
+          "size": 11897,
+          "sha256": "33d8fe1cbc49b3320af4afe54b00b9cb14dbf26745e2284fa601bbf46eb958e0"
+        },
+        {
+          "path": "tokenizer/generation_config.json",
+          "size": 201,
+          "sha256": "fd7aeda4b1c5c23c80381ab32a06bde66a1da9a0266a3ae75eff7395c83a09fc"
+        }
+      ]
+    }
+  }
+}

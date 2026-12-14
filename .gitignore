@@ -1,0 +1,10 @@
+# 大体积二进制、模型权重与运行时状态不入库
+downloads/
+engines/strata/
+engines/llama-cpp/
+models/
+packs/
+runtime/
+logs/
+*.part
+*.tmp

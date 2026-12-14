@@ -1,0 +1,19 @@
+{
+  "name": "a8-llm",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "RTX 4070 Ti 12 GiB + 64 GiB RAM 本地便携 LLM 推理环境（Strata + Qwen4-35B-A3B，国内镜像加速）",
+  "scripts": {
+    "preflight": "node scripts/preflight.mjs",
+    "download:plan": "node scripts/download.mjs --dry-run",
+    "download:engine": "node scripts/download.mjs --target engine",
+    "download:model": "node scripts/download.mjs --target model",
+    "download:all": "node scripts/download.mjs --target all",
+    "start:plan": "node scripts/start.mjs --plan",
+    "start": "node scripts/start.mjs",
+    "status": "node scripts/start.mjs --status",
+    "stop": "node scripts/start.mjs --stop",
+    "bench": "node scripts/bench.mjs"
+  }
+}
